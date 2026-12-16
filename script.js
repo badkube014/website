@@ -27,6 +27,7 @@ function language(code) {
   all('.languages button').forEach(button => button.setAttribute('aria-pressed', String(button.lang === document.documentElement.lang)));
   one('.seal textPath').textContent = nl ? 'EERSTELIJNSZORG ✦ KLINISCH ONDERZOEK ✦ ' : 'PRIMARY CARE ✦ CLINICAL RESEARCH ✦ ';
   nav.setAttribute('aria-label', nl ? 'Onderdelen' : 'Sections');
+  if (!one('#draft-help').hidden) draftHelp();
 }
 const url = new URL(location.href);
 language(url.searchParams.get('lang'));
@@ -61,4 +62,50 @@ all('.ecg').forEach((band, i) => {
 });
 all('a[href^="https:"], .certificates a').forEach(link => {
   link.target='_blank'; link.rel='noopener noreferrer';
+});
+
+// Drafts stay on the visitor's device. The recipient is visible to the sender.
+const enquiry = one('#enquiry');
+const composeTarget = 'mailto:badkube014@gmail.com';
+const recipient = composeTarget.split(':')[1];
+const isDutch = () => document.documentElement.lang === 'nl';
+const draftNotice = one('#draft-help [role="status"]');
+function draftHelp() {
+  one('#draft-help').hidden = false;
+  const prompt = isDutch() ? 'Geen e-mailapp geopend? Mail naar ' : 'No email app opened? Write to ';
+  draftNotice.textContent = prompt + recipient;
+}
+enquiry.querySelector('button[type="submit"]').disabled = false;
+enquiry.addEventListener('input', event => {
+  event.target.setCustomValidity('');
+  one('#draft-help').hidden = true;
+});
+enquiry.addEventListener('submit', event => {
+  event.preventDefault();
+  const {name, email, message} = enquiry.elements;
+  if (!message.value.trim()) {
+    message.setCustomValidity(isDutch() ? 'Vul uw bericht in.' : 'Enter a message.');
+    message.reportValidity();
+    return;
+  }
+  const subject = isDutch() ? 'Contact via fbadkoubeh.com' : 'Enquiry via fbadkoubeh.com';
+  const body = [message.value.trim(), '', name.value.trim(), email.value.trim()].join('\r\n');
+  draftHelp();
+  window.location.href = composeTarget + '?subject=' + encodeURIComponent(subject) +
+    '&body=' + encodeURIComponent(body);
+});
+one('.copy-contact').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(recipient);
+    draftNotice.textContent = isDutch() ? 'E-mailadres gekopieerd.' : 'Email address copied.';
+  } catch {
+    draftHelp();
+    const selection = window.getSelection();
+    const range = document.createRange();
+    const text = draftNotice.firstChild;
+    range.setStart(text, text.length - recipient.length);
+    range.setEnd(text, text.length);
+    selection.removeAllRanges();
+    selection.addRange(range);
+  }
 });
