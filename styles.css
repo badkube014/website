@@ -245,6 +245,17 @@ footer .eyebrow{color:#f3b4be}
   .cta{margin-top:24px;gap:22px}
   .section{padding:48px 0}.section-title{position:static}.section-title p{max-width:none}
   .timeline{padding-left:49px;min-width:0}.timeline:before{left:16px}.milestone{left:-49px;margin-top:-5px;width:34px;height:34px}.milestone .ico{width:19px;height:19px}
+  .timeline article:has(details){padding-block:0}
+  .timeline summary{display:block;position:relative;padding:19px 0}
+  .timeline article:first-child summary{padding-top:0}
+  .timeline summary .date{display:block;padding-right:25px;font-size:11px;letter-spacing:.07em;text-wrap:balance}
+  .timeline summary h3{margin:6px 0 0;font-size:clamp(24px,6.6vw,29px)}
+  .timeline summary:after{content:"+";position:absolute;right:0;top:17px;font:400 22px/1 DM,sans-serif;color:var(--red)}
+  .timeline article:first-child summary:after{top:-2px}
+  .timeline details[open] summary:after{content:"−"}
+  .timeline details[open]{padding-bottom:22px}
+  .timeline details[open] summary{padding-bottom:12px}
+  .timeline details[open] .milestone{background:var(--red);color:white;border-color:var(--red)}
   #research .section-title{display:grid;grid-template-columns:minmax(0,1fr) 126px;align-items:center;column-gap:12px}
   #research .eyebrow,#research h2{grid-column:1/-1}
   #research .section-title p,#research .text-link{grid-column:1}

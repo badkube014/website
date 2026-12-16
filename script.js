@@ -54,6 +54,30 @@ all('.languages button').forEach(button => button.addEventListener('click', () =
   history.replaceState(null, '', current);
 }));
 
+// Reuse the translated nodes and retain each disclosure's state across resizes.
+const compactTimeline = matchMedia('screen and (max-width:760px)');
+all('.timeline article').forEach((article, index) => {
+  const details = document.createElement('details');
+  const summary = document.createElement('summary');
+  const labels = article.querySelectorAll('.milestone, .date, h3');
+  details.open = index === 0;
+
+  function layoutRole(compact) {
+    if (compact && !details.isConnected) {
+      summary.append(...labels);
+      details.append(summary, ...article.childNodes);
+      article.append(details);
+    } else if (!compact && details.isConnected) {
+      summary.remove();
+      details.replaceWith(...labels, ...details.childNodes);
+    }
+  }
+  layoutRole(compactTimeline.matches);
+  compactTimeline.addEventListener('change', event => layoutRole(event.matches));
+  addEventListener('beforeprint', () => layoutRole(false));
+  addEventListener('afterprint', () => layoutRole(compactTimeline.matches));
+});
+
 const sections = all('nav a').map(link => [link, one(link.hash)]);
 function highlight() {
   let active;
