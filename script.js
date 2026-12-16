@@ -14,25 +14,41 @@ document.addEventListener('click', event => {
 });
 document.addEventListener('keydown', event => {
   if (event.key !== 'Escape') return;
-  if (cv.open) { cv.open = false; one('summary').focus(); }
+  if (cv.open) { cv.open = false; cv.querySelector('summary').focus(); }
   if (nav.classList.contains('open')) { toggleMenu(false); menu.focus(); }
 });
 
-const translations = all('[data-nl]').map(node => [node, node.textContent]);
+const motion = one('#motion');
+function showMotionState() {
+  const nl = document.documentElement.lang === 'nl';
+  const paused = document.documentElement.hasAttribute('data-still');
+  motion.setAttribute('aria-pressed', String(paused));
+  motion.textContent = paused ? (nl ? 'Animaties hervatten' : 'Resume motion') : (nl ? 'Animaties pauzeren' : 'Pause motion');
+}
+motion.addEventListener('click', () => {
+  document.documentElement.toggleAttribute('data-still');
+  showMotionState();
+});
+
+const translations = all('[data-en]').map(node => [node, node.textContent]);
 function language(code) {
-  const nl = code === 'nl';
+  const nl = code !== 'en';
   document.documentElement.lang = nl ? 'nl' : 'en';
   document.title = 'Faezeh Badkoubeh | ' + (nl ? 'Eerstelijnszorg & klinisch onderzoek' : 'Primary Care & Clinical Research');
-  translations.forEach(([node, en]) => { node.textContent = nl ? node.dataset.nl : en; });
+  translations.forEach(([node, original]) => { node.textContent = nl ? original : node.dataset.en; });
   all('.languages button').forEach(button => button.setAttribute('aria-pressed', String(button.lang === document.documentElement.lang)));
   one('.seal textPath').textContent = nl ? 'EERSTELIJNSZORG ✦ KLINISCH ONDERZOEK ✦ ' : 'PRIMARY CARE ✦ CLINICAL RESEARCH ✦ ';
+  const choices = one('.options');
+  choices.prepend(choices.querySelector('a[lang='+document.documentElement.lang+']'));
   nav.setAttribute('aria-label', nl ? 'Onderdelen' : 'Sections');
+  showMotionState();
   if (!one('#draft-help').hidden) draftHelp();
 }
 const url = new URL(location.href);
 language(url.searchParams.get('lang'));
 all('.languages button').forEach(button => button.addEventListener('click', () => {
   language(button.lang);
+  highlight();
   const current = new URL(location.href);
   current.searchParams.set('lang', button.lang);
   history.replaceState(null, '', current);
@@ -109,3 +125,12 @@ one('.copy-contact').addEventListener('click', async () => {
     selection.addRange(range);
   }
 });
+
+const filters = all('.filters button');
+filters.forEach(button => button.addEventListener('click', () => {
+  filters.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+  all('.certificates a').forEach(item => {
+    item.hidden = button.dataset.show !== 'all' && item.dataset.type !== button.dataset.show;
+  });
+  highlight();
+}));
