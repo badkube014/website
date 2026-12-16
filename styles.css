@@ -103,11 +103,13 @@ article+article{padding-top:32px;border-top:1px solid var(--line)}
 article:last-child{padding-bottom:0}
 .date{font-size:12px;letter-spacing:.1em}
 h3{font-size:clamp(30px,2.45vw,38px);letter-spacing:-.016em;line-height:1.14;margin:9px 0 14px}
-.journey{width:min(97%,330px);margin-top:24px;color:var(--red)}
-.journey svg{display:block;width:100%}
-.journey div{display:flex;justify-content:space-between;font-size:12px;font-weight:600;letter-spacing:.07em;padding:0 6% 0 12%}
-.travel{stroke-width:2;stroke-dasharray:300;animation:draw 6s ease-in-out infinite}
-@keyframes draw{0%{stroke-dashoffset:300}50%,100%{stroke-dashoffset:0}}
+.section-title .continuity{font:italic clamp(25px,2.1vw,30px)/1.32 var(--serif);color:#773047;border-left:2px solid #dca4ad;padding-left:19px;margin:28px 0}
+.registration{border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-width:340px}
+.registration summary{display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:600;gap:12px;padding:15px 0}
+.registration summary:after{content:"+";font:400 22px/1 DM,sans-serif;color:var(--red)}
+.registration[open] summary:after{content:"−"}
+.registration p{font-size:15px;margin:0 0 17px}
+#experience .section-title:has(details[open]){position:static}
 .timeline{padding-left:68px;position:relative}
 .timeline:before{content:"";position:absolute;top:14px;left:23px;bottom:0;background:linear-gradient(#c98591,#e3c9cc 84%,transparent);width:1px}
 .milestone{display:grid;place-items:center;position:absolute;left:-68px;margin-top:-10px;width:47px;height:47px;color:var(--red);background:var(--paper);border:1px solid #eac9ce;border-radius:50%;box-shadow:0 0 0 6px var(--paper);transition:background .22s}
@@ -183,7 +185,7 @@ footer .eyebrow{color:#f3b4be}
 .bottom button{display:inline-flex;align-items:center;gap:8px;min-height:35px}
 .bottom button:before{content:"";width:3px;height:11px;border-inline:2px solid currentColor}
 .bottom button[aria-pressed=true]:before{width:0;height:0;border:6px solid transparent;border-left:9px solid currentColor;border-right:none}
-[data-still] .seal svg,[data-still] .ecg path,[data-still] .travel{animation-play-state:paused!important}
+[data-still] .seal svg,[data-still] .ecg path{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){.bottom button{display:none}}
 @keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes turn{to{transform:rotate(1turn)}}
@@ -207,7 +209,7 @@ footer .eyebrow{color:#f3b4be}
 @media(max-width:760px){
   .wrap{width:88%}.section,.gallery{grid-template-columns:minmax(0,1fr);gap:38px}
   .facts{padding:20px 0 30px}.facts a{flex-direction:column;gap:5px}.facts strong{font-size:46px}.facts span{font-size:14px;text-align:center;overflow-wrap:anywhere;hyphens:auto}
-  .journey{max-width:255px;margin:6px auto 0}
+  .registration{max-width:none}.section-title .continuity{font-size:24px;margin:22px 0}
   .gallery{gap:22px;padding:42px 0 58px}.certificates{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px}
   .preview{aspect-ratio:1.4}.preview:after{font-size:10px;padding:4px 8px;top:7px;right:7px}
   .certificates a>span{padding-top:12px}

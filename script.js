@@ -34,10 +34,10 @@ const translations = all('[data-en]').map(node => [node, node.textContent]);
 function language(code) {
   const nl = code !== 'en';
   document.documentElement.lang = nl ? 'nl' : 'en';
-  document.title = 'Faezeh Badkoubeh | ' + (nl ? 'Eerstelijnszorg & klinisch onderzoek' : 'Primary Care & Clinical Research');
+  document.title = 'Faezeh Badkoubeh | ' + (nl ? 'Huisartsenzorg & klinisch onderzoek' : 'Primary Care & Clinical Research');
   translations.forEach(([node, original]) => { node.textContent = nl ? original : node.dataset.en; });
   all('.languages button').forEach(button => button.setAttribute('aria-pressed', String(button.lang === document.documentElement.lang)));
-  one('.seal textPath').textContent = nl ? 'EERSTELIJNSZORG ✦ KLINISCH ONDERZOEK ✦ ' : 'PRIMARY CARE ✦ CLINICAL RESEARCH ✦ ';
+  one('.seal textPath').textContent = nl ? 'HUISARTSENZORG ✦ KLINISCH ONDERZOEK ✦ ' : 'PRIMARY CARE ✦ CLINICAL RESEARCH ✦ ';
   const choices = one('.options');
   choices.prepend(choices.querySelector('a[lang='+document.documentElement.lang+']'));
   nav.setAttribute('aria-label', nl ? 'Onderdelen' : 'Sections');
