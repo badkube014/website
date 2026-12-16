@@ -83,8 +83,6 @@ figcaption .ico{color:var(--red)}
 .ecg svg{width:100%;min-width:810px;height:92px;position:relative;stroke:var(--red);fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.45}
 .ecg path{vector-effect:non-scaling-stroke;opacity:.5}
 .ecg path+path{opacity:1;stroke-width:2.3;stroke-dasharray:13 87;animation:trace 7s linear infinite}
-.ecg:not(#about .ecg){height:70px}
-.ecg:not(#about .ecg) svg{height:68px}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line);padding:24px 0 38px}
 .facts a{display:flex;align-items:center;justify-content:center;gap:15px;position:relative;min-width:0}
 .facts strong{font:italic 59px/1 var(--serif);color:var(--red)}

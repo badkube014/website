@@ -90,16 +90,18 @@ function highlight() {
 highlight();
 addEventListener('scroll', highlight, {passive:true});
 
-// Decorative traces, with a different rhythm at each transition.
-all('.ecg').forEach((band, i) => {
-  const peaks = [[180,590,1000,1410],[80,390,700,1010,1320],[230,730,1230]][i];
+// The introductory ECG is the only waveform on the page.
+function drawIntroTrace(band) {
+  const peaks = [180,590,1000,1410];
   let d = 'M-60 50';
   peaks.forEach(x => {
     d += 'H'+(x-79)+'q10 0 16 -7t14 0t15 7h15l5 8 8 -51 9 81 7 -38h16q9 0 20 -12t24 0t24 12';
   });
   d += 'H1560';
   band.innerHTML = '<svg viewBox="0 0 1500 100" preserveAspectRatio="none"><path d="'+d+'"/><path pathLength="100" d="'+d+'"/></svg>';
-});
+}
+drawIntroTrace(one('#about .ecg'));
+
 all('a[href^="https:"], .certificates a').forEach(link => {
   link.target='_blank'; link.rel='noopener noreferrer';
 });
