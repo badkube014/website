@@ -121,6 +121,21 @@ h3{font-size:clamp(30px,2.45vw,38px);letter-spacing:-.016em;line-height:1.14;mar
 .study-art:before{background:radial-gradient(#efadc348 .75px,transparent 1px) center/11px 11px,radial-gradient(ellipse at 35% 45%,#9135484d,transparent);inset:8% 0 2% 10%}
 .study-art:after{border-style:dashed;inset:2% 5% 8% 5%}
 .study-art img{width:94%;height:auto;filter:grayscale(1) invert(1) sepia(1) saturate(3) hue-rotate(300deg) brightness(1.55);mix-blend-mode:screen;position:relative}
+/* Keep the engraving upright. Turn around the base of the great vessels. */
+@media(prefers-reduced-motion:no-preference){
+  .study-art img{transform-origin:50% 40%;animation:heart-turn 8s ease-in-out infinite,heartbeat .9s ease-in-out infinite}
+  .study-art:after{background:radial-gradient(circle at 50% 3px,#ffc5ce 2px,transparent 3px);animation:turn 18s linear infinite}
+}
+@keyframes heart-turn{
+  0%,100%{transform:perspective(550px) rotateY(-26deg) rotateZ(-6deg)}
+  50%{transform:perspective(550px) rotateY(26deg) rotateZ(6deg)}
+}
+@keyframes heartbeat{
+  0%,42%,100%{scale:1}
+  10%{scale:1.056}
+  20%{scale:.988}
+  29%{scale:1.032}
+}
 /* Journal section */
 .research-band{background:radial-gradient(ellipse at 18% 82%,#7d2c40,transparent 58%),linear-gradient(120deg,#411521,#30141d);color:var(--paper)}
 .research-band p{color:#f3e2e4}
@@ -185,7 +200,7 @@ footer .eyebrow{color:#f3b4be}
 .bottom button{display:inline-flex;align-items:center;gap:8px;min-height:35px}
 .bottom button:before{content:"";width:3px;height:11px;border-inline:2px solid currentColor}
 .bottom button[aria-pressed=true]:before{width:0;height:0;border:6px solid transparent;border-left:9px solid currentColor;border-right:none}
-[data-still] .seal svg,[data-still] .ecg path{animation-play-state:paused!important}
+[data-still] .seal svg,[data-still] .ecg path,[data-still] .study-art img,[data-still] .study-art:after{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){.bottom button{display:none}}
 @keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes turn{to{transform:rotate(1turn)}}
